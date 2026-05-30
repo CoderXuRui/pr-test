@@ -16,11 +16,31 @@
         </div>
 
         <div id="todo-form" style="margin-bottom: 20px;">
-            <input type="text" id="todo-input" placeholder="添加新任务..." style="padding: 10px; width: 70%; border: 1px solid #ddd; border-radius: 4px; margin-right: 10px;">
+            <input type="text" id="todo-input" placeholder="添加新任务..." style="padding: 10px; width: 50%; border: 1px solid #ddd; border-radius: 4px; margin-right: 10px;">
+            <select id="priority-select" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; margin-right: 10px;">
+                <option value="low">低优先级</option>
+                <option value="medium">中优先级</option>
+                <option value="high">高优先级</option>
+            </select>
             <button onclick="addTodo()" style="padding: 10px 20px; background: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">添加</button>
         </div>
 
+        <div id="search-bar" style="margin-bottom: 15px;">
+            <input type="text" id="search-input" placeholder="搜索任务..." style="padding: 8px; width: 100%; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+
+        <div id="filter-buttons" style="margin-bottom: 15px;">
+            <button onclick="filterTodos('all')" style="padding: 5px 10px; margin-right: 5px; background: #eee; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;">全部</button>
+            <button onclick="filterTodos('active')" style="padding: 5px 10px; margin-right: 5px; background: #eee; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;">进行中</button>
+            <button onclick="filterTodos('completed')" style="padding: 5px 10px; margin-right: 5px; background: #eee; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;">已完成</button>
+            <button onclick="clearAllCompleted()" style="padding: 5px 10px; background: #ff9800; color: white; border: none; border-radius: 4px; cursor: pointer;">清除已完成</button>
+        </div>
+
         <div id="todo-list" style="background: white; padding: 15px; border-radius: 5px;"></div>
+
+        <div id="backup-section" style="margin-top: 15px; text-align: center;">
+            <button onclick="backupToServer()" style="padding: 8px 16px; background: #9C27B0; color: white; border: none; border-radius: 4px; cursor: pointer;">备份到服务器</button>
+        </div>
 
         <div id="stats" style="margin-top: 20px; padding: 10px; background: white; border-radius: 5px; text-align: center; color: #666;"></div>
     </div>
